@@ -1,6 +1,6 @@
 {
     "files.watcherExclude": {
-        "**/target": true
+        "**/target/**": true
     },
     "[scala]": {
         "editor.fontFamily": "'Sireum Mono Plus', Menlo, Monaco, 'Courier New', monospace",

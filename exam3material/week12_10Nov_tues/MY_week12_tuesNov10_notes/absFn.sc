@@ -65,7 +65,7 @@ Deduce (
   4 SubProof (
     5 Assume ( answer == x * -1 ),
     6 ( answer == 4 ) by Algebra*(1, 5)
-  )
+  ),
   7 SubProof (
     8 Assume ( answer == x ) by Premise,
     9 ( F ) by Algebra*(8, 1, 2),
