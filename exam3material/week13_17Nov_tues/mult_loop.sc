@@ -24,8 +24,9 @@ def mult(x: Z, y: Z): Z = {
     3 ( total == i*x ) by Algebra*(1,2), //proves the invariant
     //need: total == i*x (the invariant)
 
-    4 ( y >= 0 ) by Premise,
-    5 ( i <= y ) by Algebra*(2, 4)
+    //need: i <= y
+    4 ( y >= 0 ) by Premise, //the precondition
+    5 ( i <= y ) by Algebra*(2,4) //proves the second invariant
   )
 
   while (i < y) {
@@ -58,9 +59,6 @@ def mult(x: Z, y: Z): Z = {
       5 ( total == i*x - x + x ) by Algebra*(4),
       6 ( total == i*x ) by Algebra*(5), //proves invariant still true
       //goal: total == i*x
-
-      7 ( Old(i) < y ) by Premise,
-      8 ( i <= y ) by Algebra*(1, 7)
     )
 
     //what should we be able to assert here?
@@ -69,11 +67,10 @@ def mult(x: Z, y: Z): Z = {
   }
 
   Deduce(
-    1 ( !(i < y) ) by Premise, //loop condition is false
-    2 ( i <= y ) by Premise,
-    3 ( i == y ) by Algebra*(1, 2),
-    4 ( total == i*x ) by Premise, //loop invariant is true
-    5 ( total == x*y ) by Algebra*(3,4) //proves postcondition
+    1 ( !(i != y) ) by Premise, //loop condition is false
+    2 ( i == y ) by Algebra*(1),
+    3 ( total == i*x ) by Premise, //loop invariant is true
+    4 ( total == x*y ) by Algebra*(2,3) //proves postcondition
   )
 
   //what do we need here?
