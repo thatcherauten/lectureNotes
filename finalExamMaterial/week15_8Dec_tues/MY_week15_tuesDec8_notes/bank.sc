@@ -18,6 +18,19 @@ def deposit(amount: Z): Unit = {
     //what is an unwritten precondition about the global invariants?
     //what is an unwritten postcondition about the global invariants?
 
+    Contract (
+        Requires (
+            amount >= 0
+        ),
+        Modifies (
+            balance,
+            elite
+        ),
+        Ensures (
+            balance == In(balance) + amount
+        )
+    )
+
     balance = balance + amount
 
     if (balance >= eliteMin) {
@@ -28,6 +41,19 @@ def deposit(amount: Z): Unit = {
 def withdraw(amount: Z): Unit = {
     //what is an unwritten precondition about the global invariants?
     //what is an unwritten postcondition about the global invariants?
+
+    Contract (
+        Requires (
+            amount <= balance
+        ),
+        Modifies (
+            balance,
+            elite
+        ),
+        Ensures (
+            balance == In(balance) - amount
+        )
+    )
 
     balance = balance - amount
 

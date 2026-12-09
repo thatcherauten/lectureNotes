@@ -57,22 +57,29 @@ public class Person {
 }
 
 --> good global invariant? (would it be true initially?)
+    age >= 0
 
---> setAge precondition?
+--> setAge precondition? a >= 0
 
---> setAge postcondition?
+--> setAge postcondition? age == a
 
 
 /////////////////////////////////////
 
 Function contracts when considering global variables/invariants:
     - Requires: what kind of parameters should we not allow?
+    
+        make sure to only allow parameters that won't violate the invariants.
 
     - Modifies: list any global variables that are changed
+
+        say if a global variable has changed
 
     - Ensures: describe impact of function on global variables
         Use In(globalVariable) to reference global variable
         value at beginning of function
+
+            describe how each global vairable changes by the end of the function.
 
 
 
